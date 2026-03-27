@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatCash - Get Paid to Chat & Answer Surveys | Kenya</title>
+  <style>
+    :root {
+      --primary: #00B8A9;
+      --accent: #FF4D00;
+      --secondary: #9C27B0;
+      --success: #00C853;
+      --dark: #1A1A1A;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f0fff9, #f8e8ff);
+      color: #333;
+      line-height: 1.6;
+    }
+    [data-theme="dark"] body { 
+      background: linear-gradient(135deg, #0a1f1c, #1a0f24); 
+      color: #ddd; 
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 2.3rem; font-weight: 700; letter-spacing: -1px; }
+
+    .hero {
+      text-align: center;
+      padding: 5.5rem 1rem 4rem;
+      background: linear-gradient(135deg, var(--primary), #00D4C8, var(--secondary));
+      color: white;
+    }
+    .hero h1 { font-size: 3.2rem; text-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 15px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 1rem 0.5rem;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(255,77,0,0.4);
+    }
+    .btn:hover { transform: translateY(-6px) scale(1.05); }
+
+    .activation {
+      background: white;
+      border-radius: 24px;
+      padding: 3.5rem 2.5rem;
+      box-shadow: 0 15px 45px rgba(0,184,169,0.25);
+      text-align: center;
+    }
+
+    .status-message {
+      margin: 1.5rem 0;
+      padding: 1.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    /* SUCCESS SCREEN */
+    #successScreen {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .success-content {
+      background: white;
+      border-radius: 28px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,200,83,0.3);
+      animation: popUp 0.6s ease;
+    }
+    @keyframes popUp {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .success-icon {
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+    }
+    .confetti {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #ccc;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav style="max-width:1300px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:0 1.5rem;">
+      <div class="logo">ChatCash</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#activate">Activate</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#demo">Demo</a>
+        <a href="#referral">Refer</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <button onclick="showLoginModal()" class="btn" style="padding:10px 26px; font-size:1rem; background:white; color:var(--primary);">Login</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <h1>Chat. Earn. Get Paid Instantly to M-Pesa 💰</h1>
+    <p style="font-size:1.6rem; max-width:750px; margin:1.2rem auto;">
+      Only <strong>KSh 130</strong> one-time activation.<br>
+      Real chats • Real surveys • Real money every day!
+    </p>
+    <a href="#activate" class="btn">Activate Now – KSh 130</a>
+    <a href="#demo" class="btn" style="background:white; color:var(--primary);">Watch Demo</a>
+  </section>
+
+  <!-- ACTIVATION -->
+  <section id="activate">
+    <div class="activation">
+      <h2 style="color:var(--primary); font-size:2.6rem;">Activate Your Account – KSh 130</h2>
+      <p style="font-size:1.2rem;">One-time fee to enjoy real conversations and earnings.</p>
+
+      <div style="margin:2.5rem 0;">
+        <button onclick="initiateSTKPush()" class="btn" style="background:var(--primary); font-size:1.3rem; padding:16px 40px;">
+          Activate Now – Pay KSh 130
+        </button>
+      </div>
+
+      <div id="payment-status" class="status-message" style="display:none; background:#e0fff9; color:var(--primary);">
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD, DEMO, etc. (kept short for clarity) -->
+  <section id="dashboard" style="background:#f8f9fa; padding:4rem 1rem; text-align:center;">
+    <h2 style="color:var(--primary);">Earnings Dashboard</h2>
+    <p style="font-size:2rem; color:var(--accent);">KSh 4,720 Available</p>
+  </section>
+
+  <!-- SUCCESS SCREEN -->
+  <div id="successScreen">
+    <div class="confetti" id="confetti"></div>
+    <div class="success-content">
+      <div class="success-icon">🎉</div>
+      <h1 style="color:var(--success); margin:0;">Account Activated Successfully!</h1>
+      <p style="font-size:1.3rem; margin:1rem 0;">Welcome to ChatCash!</p>
+      
+      <div style="background:#e0fff9; padding:1.5rem; border-radius:16px; margin:1.5rem 0;">
+        <p><strong>You received a welcome bonus:</strong></p>
+        <h2 style="color:var(--accent); margin:0;">KSh 50</h2>
+      </div>
+
+      <p style="color:#555;">You can now start chatting and earning immediately.<br>Your first earnings are ready to be withdrawn to M-Pesa.</p>
+
+      <button onclick="closeSuccessScreen()" class="btn" style="background:var(--accent); width:100%; margin-top:1.5rem; font-size:1.2rem;">
+        Start Earning Now
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>ChatCash Kenya</strong> • Chat • Earn • Get Paid to M-Pesa</p>
+    <p>© 2026 ChatCash • Minimum payout KSh 500</p>
+  </footer>
+
+  <script>
+    // Confetti Function
+    function createConfetti() {
+      const confettiContainer = document.getElementById('confetti');
+      for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'absolute';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.backgroundColor = ['#00B8A9', '#FF4D00', '#9C27B0', '#00C853'][Math.floor(Math.random()*4)];
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.opacity = Math.random() + 0.5;
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confetti.style.animation = `fall ${Math.random() * 3 + 3}s linear forwards`;
+        confettiContainer.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 6000);
+      }
+    }
+
+    // Add confetti animation style
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    function initiateSTKPush() {
+      const statusDiv = document.getElementById('payment-status');
+      statusDiv.style.display = 'block';
+      statusDiv.innerHTML = `
+        ✅ M-Pesa STK Push sent!<br><br>
+        Check your phone now and enter your M-Pesa PIN to pay KSh 130.<br>
+        <span style="color:var(--success);">Payment is being processed...</span>
+      `;
+
+      // Simulate successful payment after 4 seconds
+      setTimeout(() => {
+        statusDiv.innerHTML = `✅ Payment Successful! Activating your account...`;
+        
+        // Show success screen after another short delay
+        setTimeout(() => {
+          document.getElementById('successScreen').style.display = 'flex';
+          createConfetti();
+        }, 1500);
+      }, 4000);
+    }
+
+    function closeSuccessScreen() {
+      document.getElementById('successScreen').style.display = 'none';
+      alert("🎉 Welcome to ChatCash! You can now start matching and earning money.");
+      // You can redirect to dashboard or chat here in real app
+    }
+
+    function showLoginModal() {
+      alert("Login screen would appear here.");
+    }
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
